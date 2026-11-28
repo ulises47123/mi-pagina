@@ -50,11 +50,6 @@
     "file": "music/track_42.mp3"
   },
   {
-    "id": 45,
-    "title": "Yiruma - River Flows in You · instrumental",
-    "file": "music/track_45.mp3"
-  },
-  {
     "id": 46,
     "title": "Kevin Kaarl - Colapso",
     "file": "music/track_46.mp3"
@@ -78,10 +73,5 @@
     "id": 50,
     "title": "Zoé - Labios Rotos",
     "file": "music/track_50.mp3"
-  },
-  {
-    "id": 51,
-    "title": "Enanitos Verdes - Luz de Día",
-    "file": "music/track_51.mp3"
   }
 ]
