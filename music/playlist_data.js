@@ -1,68 +1,13 @@
 window.playlist = [
   {
-    "id": 1,
-    "title": "Esperón - Tristella",
-    "file": "music/track_1.mp3"
+    "id": 30,
+    "title": "José José - Volcán",
+    "file": "music/track_30.mp3"
   },
   {
-    "id": 2,
-    "title": "I can't stop the loneliness ｜ ANRI ｜ Sub.Español ｜ Lyrics ｜",
-    "file": "music/track_2.mp3"
-  },
-  {
-    "id": 3,
-    "title": "Impostor Syndrome - Sidney Gish (Sub Español + Lyrics)",
-    "file": "music/track_3.mp3"
-  },
-  {
-    "id": 4,
-    "title": "Jósean Log - Doma (Lyric Video)",
-    "file": "music/track_4.mp3"
-  },
-  {
-    "id": 6,
-    "title": "Amar Como Tú - Steven Universe (Letra).",
-    "file": "music/track_6.mp3"
-  },
-  {
-    "id": 7,
-    "title": "Arctic Monkeys - 505 ( My Dress-Up Darling ) ( KzNicxz - Tipografia )",
-    "file": "music/track_7.mp3"
-  },
-  {
-    "id": 8,
-    "title": "Cuarteto de Nos - Enamorado Tuyo ❤️(Letra) ⧸ AMV",
-    "file": "music/track_8.mp3"
-  },
-  {
-    "id": 9,
-    "title": "Djo - End Of Beggining (Español + Lyrics) ｜ Stranger Things",
-    "file": "music/track_9.mp3"
-  },
-  {
-    "id": 10,
-    "title": "Doja Cat - Woman (Sub. Español + Lyrics)",
-    "file": "music/track_10.mp3"
-  },
-  {
-    "id": 13,
-    "title": "Good Kid - From The Start (Laufey Cover)",
-    "file": "music/track_13.mp3"
-  },
-  {
-    "id": 14,
-    "title": "Harry Styles - Sign Of The Times (sub. español) ｜ Project Hail Mary",
-    "file": "music/track_14.mp3"
-  },
-  {
-    "id": 16,
-    "title": "Laufey - From The Start (Official Music Video)",
-    "file": "music/track_16.mp3"
-  },
-  {
-    "id": 17,
-    "title": "Mr. Loverman",
-    "file": "music/track_17.mp3"
+    "id": 31,
+    "title": "Los Vaguens - California",
+    "file": "music/track_31.mp3"
   },
   {
     "id": 18,
@@ -70,13 +15,73 @@ window.playlist = [
     "file": "music/track_18.mp3"
   },
   {
-    "id": 19,
-    "title": "Y es que me encantas tanto, si me miras mientras canto ⧸⧸ Mon amour Remix (Letra)~ Idoly pride dance",
-    "file": "music/track_19.mp3"
+    "id": 32,
+    "title": "José José - El Triste",
+    "file": "music/track_32.mp3"
   },
   {
-    "id": 21,
-    "title": "＂Nosotros construimos esta casa en recuerdos...＂ 💔 ｜ The Owl House",
-    "file": "music/track_21.mp3"
+    "id": 33,
+    "title": "Kevin Kaarl - Vámonos a Marte",
+    "file": "music/track_33.mp3"
+  },
+  {
+    "id": 34,
+    "title": "Kevin Kaarl - San Lucas",
+    "file": "music/track_34.mp3"
+  },
+  {
+    "id": 35,
+    "title": "Gustavo Cerati - Crimen",
+    "file": "music/track_35.mp3"
+  },
+  {
+    "id": 36,
+    "title": "Cigarettes After Sex - Apocalypse",
+    "file": "music/track_36.mp3"
+  },
+  {
+    "id": 37,
+    "title": "Mac DeMarco - Chamber of Reflection",
+    "file": "music/track_37.mp3"
+  },
+  {
+    "id": 38,
+    "title": "Joji - Glimpse of Us",
+    "file": "music/track_38.mp3"
+  },
+  {
+    "id": 39,
+    "title": "Arctic Monkeys - I Wanna Be Yours",
+    "file": "music/track_39.mp3"
+  },
+  {
+    "id": 40,
+    "title": "Mitski - My Love Mine All Mine",
+    "file": "music/track_40.mp3"
+  },
+  {
+    "id": 41,
+    "title": "Kina - Can We Kiss Forever? ft. Adriana Proenza",
+    "file": "music/track_41.mp3"
+  },
+  {
+    "id": 42,
+    "title": "Powfu - Death Bed ft. beabadoobee",
+    "file": "music/track_42.mp3"
+  },
+  {
+    "id": 43,
+    "title": "C418 - Sweden · instrumental",
+    "file": "music/track_43.mp3"
+  },
+  {
+    "id": 44,
+    "title": "Joe Hisaishi - One Summer's Day · instrumental",
+    "file": "music/track_44.mp3"
+  },
+  {
+    "id": 45,
+    "title": "Yiruma - River Flows in You · instrumental",
+    "file": "music/track_45.mp3"
   }
 ];

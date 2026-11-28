@@ -6,11 +6,12 @@
     <title>Startpage</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@200;300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
     <style>
         /* =========================================================
-           Startpage minimalista sobre dibujo a lápiz (tema carbón)
+           Startpage tranquila: alguien sentado mirando la ciudad
+           por la ventana (tonos neutros: piedra / gris cálido)
            - Sin cajas: el contenido va directo sobre la imagen y
              unas sombras suaves en los bordes le dan contraste.
            - Escritorio: reloj arriba-izq, buscador + dock abajo,
@@ -19,14 +20,16 @@
              bloqueo (la cara arriba y el resto debajo, con scroll).
            ========================================================= */
         :root {
-            --ink: #e8e8e8;
-            --ink-dim: rgba(232, 232, 232, 0.64);
-            --ink-faint: rgba(232, 232, 232, 0.4);
-            --line: rgba(232, 232, 232, 0.14);
-            --line-strong: rgba(232, 232, 232, 0.32);
-            --hover: rgba(232, 232, 232, 0.09);
-            --glass: rgba(14, 14, 14, 0.55);
-            --shade: 8, 8, 8;
+            --ink: #ece6dc;
+            --ink-dim: rgba(236, 230, 220, 0.66);
+            --ink-faint: rgba(236, 230, 220, 0.42);
+            --line: rgba(236, 230, 220, 0.13);
+            --line-strong: rgba(236, 230, 220, 0.3);
+            --hover: rgba(236, 230, 220, 0.08);
+            --glass: rgba(26, 24, 22, 0.5);
+            --card: rgba(24, 22, 20, 0.46);
+            --shade: 18, 17, 15;
+            --serif: 'Instrument Serif', Georgia, serif;
             --mono: 'JetBrains Mono', monospace;
             --pad: clamp(16px, 2.8vw, 44px);
             --music-w: clamp(250px, 25vw, 360px);
@@ -43,10 +46,10 @@
         body {
             height: 100%;
             overflow: hidden;
-            font-family: 'Outfit', sans-serif;
+            font-family: 'DM Sans', system-ui, sans-serif;
             -webkit-font-smoothing: antialiased;
             color: var(--ink);
-            background: #0d0d0d;
+            background: #12110f;
         }
 
         a { color: inherit; text-decoration: none; }
@@ -58,7 +61,24 @@
             position: fixed;
             inset: 0;
             z-index: -2;
-            background: url('bg.webp?v=5') no-repeat center 35% / cover;
+            background: #12110f url('bg.webp?v=6') no-repeat center 55% / cover;
+            animation: breathe 40s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            from { transform: scale(1); }
+            to { transform: scale(1.04); }
+        }
+
+        /* grano de película muy suave */
+        .grain {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.07;
+            mix-blend-mode: overlay;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
 
         .shade {
@@ -68,15 +88,18 @@
             pointer-events: none;
             background:
                 linear-gradient(to left,
-                    rgba(var(--shade), 0.86) 0,
-                    rgba(var(--shade), 0.62) calc(var(--music-w) + var(--pad)),
-                    rgba(var(--shade), 0) calc(var(--music-w) + var(--pad) + 18vw)),
-                linear-gradient(to top, rgba(var(--shade), 0.72) 0, rgba(var(--shade), 0) 34%),
-                radial-gradient(ellipse 45% 40% at 0 0, rgba(var(--shade), 0.6), rgba(var(--shade), 0));
+                    rgba(var(--shade), 0.62) 0,
+                    rgba(var(--shade), 0.3) calc(var(--music-w) + var(--pad)),
+                    rgba(var(--shade), 0) calc(var(--music-w) + var(--pad) + 14vw)),
+                linear-gradient(to top, rgba(var(--shade), 0.7) 0, rgba(var(--shade), 0) 30%),
+                radial-gradient(ellipse 45% 40% at 0 0, rgba(var(--shade), 0.55), rgba(var(--shade), 0)),
+                radial-gradient(ellipse 120% 90% at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.35));
         }
 
         /* ---------- GRILLA PRINCIPAL ---------- */
         .layout {
+            position: relative;
+            z-index: 1;
             height: 100%;
             padding: var(--pad);
             display: grid;
@@ -101,12 +124,24 @@
         .clock { grid-area: clock; animation: rise 0.6s ease-out both; }
 
         .clock-time {
-            font-size: clamp(2.6rem, 9vh, 4.6rem);
-            font-weight: 200;
-            line-height: 1;
-            letter-spacing: -0.03em;
+            font-family: var(--serif);
+            font-size: clamp(3.4rem, 12vh, 6.2rem);
+            font-weight: 400;
+            line-height: 0.95;
+            letter-spacing: -0.01em;
             font-variant-numeric: tabular-nums;
             text-shadow: 0 2px 18px rgba(0, 0, 0, 0.45);
+        }
+
+        .clock-quote {
+            margin-top: 0.9em;
+            max-width: 26ch;
+            font-family: var(--serif);
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.35;
+            color: var(--ink-dim);
+            text-shadow: 0 1px 12px rgba(0, 0, 0, 0.7);
         }
 
         .clock-date {
@@ -243,10 +278,38 @@
         .music {
             grid-area: music;
             min-height: 0;
+            align-self: center;
+            max-height: min(100%, 680px);
             display: flex;
             flex-direction: column;
             gap: clamp(12px, 2.2vh, 18px);
+            padding: 20px 20px 8px;
+            border-radius: 22px;
+            border: 1px solid var(--line);
+            background: var(--card);
+            backdrop-filter: blur(18px) saturate(0.8);
+            -webkit-backdrop-filter: blur(18px) saturate(0.8);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
             animation: rise 0.6s 0.14s ease-out both;
+        }
+
+        .label-wrap { display: flex; align-items: center; gap: 10px; }
+
+        /* barritas que se mueven mientras suena */
+        .eq { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
+        .eq i {
+            width: 2px;
+            height: 3px;
+            border-radius: 1px;
+            background: var(--ink-dim);
+        }
+        .music.playing .eq i { animation: eq 1.1s ease-in-out infinite; }
+        .music.playing .eq i:nth-child(2) { animation-delay: -0.4s; }
+        .music.playing .eq i:nth-child(3) { animation-delay: -0.75s; }
+        .music.playing .eq i:nth-child(4) { animation-delay: -0.2s; }
+        @keyframes eq {
+            0%, 100% { height: 3px; }
+            50% { height: 11px; }
         }
 
         .music-head {
@@ -269,10 +332,11 @@
         .icon-btn svg { width: 15px; height: 15px; fill: currentColor; }
 
         .now-title {
-            margin-top: 6px;
-            font-size: 1.12rem;
-            font-weight: 500;
-            line-height: 1.3;
+            margin-top: 10px;
+            font-family: var(--serif);
+            font-size: 1.55rem;
+            font-weight: 400;
+            line-height: 1.15;
             display: -webkit-box;
             -webkit-line-clamp: 2;
             -webkit-box-orient: vertical;
@@ -375,7 +439,8 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
-            .clock, .dock-area, .music { animation: none; }
+            .clock, .dock-area, .music, .bg { animation: none; }
+            .music.playing .eq i { animation: none; height: 7px; }
         }
 
         /* ---------- VENTANAS BAJAS ---------- */
@@ -391,6 +456,7 @@
         @media (max-width: 900px), (max-aspect-ratio: 1/1) {
             body { height: auto; min-height: 100%; overflow-y: auto; }
             .shade { display: none; }
+            .bg { background-position: 30% 50%; }
 
             .layout {
                 height: auto;
@@ -427,7 +493,7 @@
             .dock-sep { display: none; }
             .link { justify-self: center; }
 
-            .music { width: min(100%, 560px); justify-self: center; }
+            .music { width: min(100%, 560px); justify-self: center; align-self: start; max-height: none; padding: 18px 14px 6px; }
             .tracklist {
                 flex: none;
                 overflow: visible;
@@ -442,11 +508,19 @@
         @media (max-width: 900px) and (min-aspect-ratio: 1/1) {
             .clock { min-height: 24vh; }
         }
+
+        /* vertical (celular): se agranda un poco el dibujo y se sube,
+           así la chica sentada queda entre el reloj y el buscador */
+        @media (max-aspect-ratio: 1/1) {
+            .bg { background-size: auto 125%; background-position: 29% 100%; }
+            .clock { min-height: 56vh; min-height: 56svh; }
+        }
     </style>
 </head>
 <body>
     <div class="bg" aria-hidden="true"></div>
     <div class="shade" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
 
     <div class="layout">
 
@@ -454,6 +528,7 @@
         <header class="clock" data-region="reloj">
             <div class="clock-time" id="clockTime">00:00</div>
             <div class="clock-date" id="clockDate"></div>
+            <p class="clock-quote">“Y la ciudad sigue encendida, aunque yo esté en pausa.”</p>
         </header>
 
         <!-- Buscador + dock de accesos -->
@@ -488,7 +563,7 @@
         <section class="music" aria-label="Música" data-region="musica">
             <div>
                 <div class="music-head">
-                    <span class="label" id="musicCount">Música</span>
+                    <span class="label-wrap"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="label" id="musicCount">Música</span></span>
                     <button class="icon-btn" id="shuffleBtn" type="button" title="Mezclar el orden" aria-label="Mezclar el orden">
                         <svg viewBox="0 0 24 24"><path d="M10.59 9.17L5.41 4 4 5.41l5.17 5.17 1.42-1.41zM14.5 4l2.04 2.04L4 18.59 5.41 20 17.96 7.46 20 9.5V4h-5.5zm.33 9.41l-1.41 1.41 3.13 3.13L14.5 20H20v-5.5l-2.04 2.04-3.13-3.13z"/></svg>
                     </button>
@@ -633,7 +708,7 @@
     })();
     </script>
 
-    <script src="music/playlist_data.js?v=2"></script>
-    <script src="player.js?v=6"></script>
+    <script src="music/playlist_data.js?v=3"></script>
+    <script src="player.js?v=7"></script>
 </body>
 </html>

@@ -170,12 +170,16 @@ function changeTrack(step) {
     if (wasPlaying) play();
 }
 
+const musicSection = document.querySelector('.music');
+
 audio.addEventListener('play', () => {
+    musicSection.classList.add('playing');
     playIcon.innerHTML = ICON_PAUSE;
     playBtn.setAttribute('aria-label', 'Pausa');
 });
 
 audio.addEventListener('pause', () => {
+    musicSection.classList.remove('playing');
     playIcon.innerHTML = ICON_PLAY;
     playBtn.setAttribute('aria-label', 'Reproducir');
 });
