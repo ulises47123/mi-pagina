@@ -15,11 +15,6 @@
     "file": "music/track_18.mp3"
   },
   {
-    "id": 32,
-    "title": "José José - El Triste",
-    "file": "music/track_32.mp3"
-  },
-  {
     "id": 33,
     "title": "Kevin Kaarl - Vámonos a Marte",
     "file": "music/track_33.mp3"
@@ -35,19 +30,9 @@
     "file": "music/track_35.mp3"
   },
   {
-    "id": 36,
-    "title": "Cigarettes After Sex - Apocalypse",
-    "file": "music/track_36.mp3"
-  },
-  {
     "id": 37,
     "title": "Mac DeMarco - Chamber of Reflection",
     "file": "music/track_37.mp3"
-  },
-  {
-    "id": 38,
-    "title": "Joji - Glimpse of Us",
-    "file": "music/track_38.mp3"
   },
   {
     "id": 39,
@@ -60,28 +45,43 @@
     "file": "music/track_40.mp3"
   },
   {
-    "id": 41,
-    "title": "Kina - Can We Kiss Forever? ft. Adriana Proenza",
-    "file": "music/track_41.mp3"
-  },
-  {
     "id": 42,
     "title": "Powfu - Death Bed ft. beabadoobee",
     "file": "music/track_42.mp3"
   },
   {
-    "id": 43,
-    "title": "C418 - Sweden · instrumental",
-    "file": "music/track_43.mp3"
-  },
-  {
-    "id": 44,
-    "title": "Joe Hisaishi - One Summer's Day · instrumental",
-    "file": "music/track_44.mp3"
-  },
-  {
     "id": 45,
     "title": "Yiruma - River Flows in You · instrumental",
     "file": "music/track_45.mp3"
+  },
+  {
+    "id": 46,
+    "title": "Kevin Kaarl - Colapso",
+    "file": "music/track_46.mp3"
+  },
+  {
+    "id": 47,
+    "title": "Cuco - Lo Que Siento",
+    "file": "music/track_47.mp3"
+  },
+  {
+    "id": 48,
+    "title": "The Neighbourhood - Daddy Issues",
+    "file": "music/track_48.mp3"
+  },
+  {
+    "id": 49,
+    "title": "Radiohead - Creep",
+    "file": "music/track_49.mp3"
+  },
+  {
+    "id": 50,
+    "title": "Zoé - Labios Rotos",
+    "file": "music/track_50.mp3"
+  },
+  {
+    "id": 51,
+    "title": "Enanitos Verdes - Luz de Día",
+    "file": "music/track_51.mp3"
   }
 ]
