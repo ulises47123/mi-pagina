@@ -194,9 +194,10 @@
 
         .search-orb-canvas {
             position: absolute;
-            left: 16px;
-            width: 22px;
-            height: 22px;
+            left: 17px;
+            width: 20px;
+            height: 20px;
+            filter: sepia(0.25);
             pointer-events: none;
         }
 
@@ -535,7 +536,7 @@
         <main class="dock-area" data-region="dock">
             <form class="search-form" action="https://search.brave.com/search" method="GET" target="_blank" role="search">
                 <input type="text" id="searchInput" name="q" class="search-input" placeholder="Buscar en Brave…" autocomplete="off" aria-label="Buscar en Brave">
-                <canvas id="searchOrbCanvas" class="search-orb-canvas" width="44" height="44" aria-hidden="true"></canvas>
+                <canvas id="searchOrbCanvas" class="search-orb-canvas" width="40" height="40" aria-hidden="true"></canvas>
                 <span class="search-hint">/</span>
             </form>
 
@@ -597,84 +598,75 @@
         </section>
     </div>
 
-    <!-- Gota de lluvia: grilla de puntos en perspectiva con ondas que salen del centro -->
+    <!-- Thinking Orbs (Jakub Antalik, MIT) usados como estado del buscador:
+         quieto = breathing · con música = listening · escribiendo = shaping -->
+    <script src="orbs.js?v=1"></script>
     <script>
-    (function initRippleDots() {
+    (function initSearchOrb() {
         const canvas = document.getElementById('searchOrbCanvas');
-        if (!canvas) return;
+        if (!canvas || !window.ThinkingOrbs) return;
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
 
-        const size = 22;
+        const SIZE = 20;              // tamaño "inline" afinado por el autor
         const dpr = Math.min(2, window.devicePixelRatio || 1);
-        canvas.width = Math.round(size * dpr);
-        canvas.height = Math.round(size * dpr);
+        canvas.width = Math.round(SIZE * dpr);
+        canvas.height = Math.round(SIZE * dpr);
 
-        const N = 9;                  // puntos por lado
-        const cx = size / 2;
-        const cy = size / 2;
-        const R = size * 0.46;        // radio del "charco"
-        const tilt = 0.55;            // inclinación del plano (rad)
-        const ct = Math.cos(tilt);
-        const st = Math.sin(tilt);
+        const input = document.getElementById('searchInput');
+        const music = document.querySelector('.music');
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // puntos dentro de un círculo, de atrás hacia adelante
-        const pts = [];
-        for (let j = 0; j < N; j++) {
-            for (let i = 0; i < N; i++) {
-                const x = (i / (N - 1)) * 2 - 1;
-                const z = (j / (N - 1)) * 2 - 1;
-                const d = Math.hypot(x, z);
-                if (d <= 1.02) pts.push({ x, z, d });
+        const cache = {};
+        function preset(state) {
+            return cache[state] || (cache[state] = ThinkingOrbs.resolvePreset(state, SIZE));
+        }
+
+        function wanted() {
+            if (document.activeElement === input) return 'shaping';
+            if (music && music.classList.contains('playing')) return 'listening';
+            return 'breathing';
+        }
+
+        let state = wanted();
+        let fadingTo = null;
+        let fadeStart = 0;
+        const FADE = 0.22;            // segundos de fundido entre estados
+
+        function draw(nowSec) {
+            const next = wanted();
+            if (fadingTo === null) {
+                if (next !== state) { fadingTo = next; fadeStart = nowSec; }
+            } else if (next !== fadingTo) {
+                // cambió de idea a mitad del fundido
+                if (next === state) fadingTo = null;
+                else { fadingTo = next; fadeStart = nowSec; }
             }
-        }
 
-        let focused = false;
-        const input = document.getElementById('searchInput');
-        if (input) {
-            input.addEventListener('focus', () => { focused = true; });
-            input.addEventListener('blur', () => { focused = false; });
-        }
-        const music = document.querySelector('.music');
+            let alpha = 1;
+            if (fadingTo) {
+                const k = (nowSec - fadeStart) / FADE;
+                if (k >= 2) { fadingTo = null; }
+                else if (k >= 1) { state = fadingTo; alpha = k - 1; }
+                else { alpha = 1 - k; }
+            }
 
-        let energy = 0.5;             // se acerca suave al objetivo
-
-        function draw(t) {
-            const playing = music && music.classList.contains('playing');
-            const target = focused ? 1 : playing ? 0.75 : 0.5;
-            energy += (target - energy) * 0.05;
-
+            const { mode, speed, opts } = preset(state);
             ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-            ctx.clearRect(0, 0, size, size);
-
-            const speed = 1.4 + energy * 2.2;
-            const amp = 0.1 + energy * 0.2;
-
-            for (const p of pts) {
-                // dos ondas: una que sale del centro y una más lenta (gota anterior)
-                const w1 = Math.sin(p.d * 9 - t * speed);
-                const w2 = Math.sin(p.d * 5 - t * speed * 0.55 + 1.7);
-                const fade = 1 - p.d * 0.75;
-                const h = (w1 * 0.7 + w2 * 0.3) * amp * fade;
-
-                // proyección: plano inclinado visto desde arriba
-                const sx = cx + p.x * R;
-                const sy = cy + (p.z * ct - h * st * 2.6) * R;
-                const near = (p.z + 1) / 2;          // 0 atrás, 1 adelante
-                const crest = Math.max(0, w1) * fade;
-
-                const r = Math.max(0.45, 0.55 + 0.35 * near + 0.55 * crest);
-                const a = (0.18 + 0.5 * near + 0.45 * crest) * (0.55 + 0.45 * energy) * (1 - p.d * 0.35);
-                const g = Math.round(200 + 36 * crest);   // tono piedra claro
-                ctx.fillStyle = `rgba(${g}, ${g - 6}, ${g - 16}, ${Math.min(1, a)})`;
-                ctx.beginPath();
-                ctx.arc(sx, sy, r, 0, Math.PI * 2);
-                ctx.fill();
-            }
+            ctx.clearRect(0, 0, SIZE, SIZE);
+            ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+            ThinkingOrbs.MODE_DRAWS[mode](ctx, SIZE, nowSec * speed, true, opts);
+            ctx.globalAlpha = 1;
         }
 
-        if (reduce) { draw(1.2); return; }
+        if (reduce) {
+            draw(0.6);
+            const redraw = () => { state = wanted(); fadingTo = null; draw(0.6); };
+            input.addEventListener('focus', redraw);
+            input.addEventListener('blur', redraw);
+            if (music) new MutationObserver(redraw).observe(music, { attributes: true, attributeFilter: ['class'] });
+            return;
+        }
 
         let raf = 0;
         let running = true;
