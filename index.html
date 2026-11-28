@@ -441,7 +441,6 @@
 
         @media (prefers-reduced-motion: reduce) {
             .clock, .dock-area, .music, .bg { animation: none; }
-            .music.playing .eq i { animation: none; height: 7px; }
         }
 
         /* ---------- VENTANAS BAJAS ---------- */
@@ -615,8 +614,6 @@
 
         const input = document.getElementById('searchInput');
         const music = document.querySelector('.music');
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
         const cache = {};
         function preset(state) {
             return cache[state] || (cache[state] = ThinkingOrbs.resolvePreset(state, SIZE));
@@ -657,15 +654,6 @@
             ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
             ThinkingOrbs.MODE_DRAWS[mode](ctx, SIZE, nowSec * speed, true, opts);
             ctx.globalAlpha = 1;
-        }
-
-        if (reduce) {
-            draw(0.6);
-            const redraw = () => { state = wanted(); fadingTo = null; draw(0.6); };
-            input.addEventListener('focus', redraw);
-            input.addEventListener('blur', redraw);
-            if (music) new MutationObserver(redraw).observe(music, { attributes: true, attributeFilter: ['class'] });
-            return;
         }
 
         let raf = 0;
