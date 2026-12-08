@@ -27,8 +27,12 @@ const clockDate = document.getElementById('clockDate');
 
 function updateClock() {
     const now = new Date();
-    clockTime.textContent = now.toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hour12: false });
-    clockDate.textContent = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' });
+    let h = now.getHours();
+    const m = String(now.getMinutes()).padStart(2, '0');
+    const ampm = h >= 12 ? 'pm' : 'am';
+    h = h % 12 || 12;
+    clockTime.textContent = `${h}:${m} ${ampm}`;
+    clockDate.textContent = now.toLocaleDateString('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).toUpperCase();
 }
 updateClock();
 setInterval(updateClock, 1000);
@@ -99,11 +103,19 @@ function buildTrack(song, i) {
     num.className = 'track-num';
     num.textContent = String(i + 1).padStart(2, '0');
 
+    const cover = document.createElement('img');
+    cover.className = 'track-cover';
+    cover.src = song.cover || '';
+    cover.alt = '';
+    cover.loading = 'lazy';
+    cover.decoding = 'async';
+    cover.onerror = () => { cover.style.display = 'none'; };
+
     const name = document.createElement('span');
     name.className = 'track-name';
     name.textContent = cleanTitle(song.title);
 
-    btn.append(num, name);
+    btn.append(num, cover, name);
     btn.addEventListener('click', () => {
         if (i === songIndex && !audio.paused) {
             audio.pause();
@@ -128,7 +140,7 @@ function markActive() {
 }
 
 renderList();
-document.getElementById('musicCount').textContent = `Música · ${playlist.length}`;
+document.getElementById('musicCount').textContent = `MÚSICA · ${playlist.length} CANCIONES`;
 document.getElementById('shuffleBtn').addEventListener('click', reshuffle);
 
 // ---------- Reproductor ----------
