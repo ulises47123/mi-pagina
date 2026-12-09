@@ -1,2 +1,6 @@
 *.webm
 convert_music.py
+*.bak
+*.bak-*
+_tmp_*.json
+musicassss/
